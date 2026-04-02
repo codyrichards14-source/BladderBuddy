@@ -9,16 +9,28 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            HomeView()
+                .tabItem {
+                    Label("Home", systemImage: "house.fill")
+                }
+
+            ScheduleView()
+                .tabItem {
+                    Label("Schedule", systemImage: "clock.fill")
+                }
+
+            HistoryView()
+                .tabItem {
+                    Label("History", systemImage: "list.bullet.clipboard.fill")
+                }
         }
-        .padding()
+        .tint(.teal)
     }
 }
 
 #Preview {
     ContentView()
+        .environmentObject(ReminderManager.shared)
+        .environmentObject(SessionStore.shared)
 }
