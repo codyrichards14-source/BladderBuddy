@@ -3,7 +3,7 @@ import SwiftUI
 struct ScheduleView: View {
     @EnvironmentObject var reminderManager: ReminderManager
     @Environment(\.openURL) var openURL
-    @State private var settings: ReminderSettings = ReminderManager.loadSettings()
+    @State private var settings: ReminderSettings = ReminderSettings()
 
     var body: some View {
         NavigationStack {
@@ -143,6 +143,9 @@ struct ScheduleView: View {
                 }
             }
             .navigationTitle("Schedule")
+        }
+        .onAppear {
+            settings = ReminderManager.loadSettings()
         }
     }
 

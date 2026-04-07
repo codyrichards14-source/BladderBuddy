@@ -19,7 +19,7 @@ struct BladderBuddyApp: App {
                 .environmentObject(sessionStore)
                 .task {
                     await reminderManager.requestAuthorization()
-                    reminderManager.checkAuthorization()
+                    await reminderManager.checkAuthorization()
                 }
         }
     }

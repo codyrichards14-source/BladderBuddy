@@ -14,7 +14,6 @@ class ReminderManager: ObservableObject {
 
     init() {
         loadNextReminderDate()
-        checkAuthorization()
     }
 
     // MARK: - Authorization
@@ -28,13 +27,10 @@ class ReminderManager: ObservableObject {
         }
     }
 
-    func checkAuthorization() {
-        center.getNotificationSettings { settings in
-            DispatchQueue.main.async {
-                self.isAuthorized = settings.authorizationStatus == .authorized ||
-                    settings.authorizationStatus == .provisional
-            }
-        }
+    func checkAuthorization() async {
+        let settings = await center.notificationSettings()
+        isAuthorized = settings.authorizationStatus == .authorized ||
+            settings.authorizationStatus == .provisional
     }
 
     // MARK: - Scheduling
@@ -59,7 +55,6 @@ class ReminderManager: ObservableObject {
                 ? "It's time to perform bladder catheterization."
                 : "Don't forget — bladder catheterization is still needed."
             content.sound = .default
-            content.badge = 1
 
             let delay = intervalSeconds + Double(i * 300)
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)

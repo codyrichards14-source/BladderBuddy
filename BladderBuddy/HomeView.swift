@@ -60,13 +60,14 @@ struct HomeView: View {
         }
     }
 
+    @ViewBuilder
     private func countdownContent(targetDate: Date, now: Date) -> some View {
         let remaining = max(0, targetDate.timeIntervalSince(now))
         let hours = Int(remaining) / 3600
         let minutes = (Int(remaining) % 3600) / 60
         let seconds = Int(remaining) % 60
 
-        return VStack(spacing: 8) {
+        VStack(spacing: 8) {
             Text("Next Reminder")
                 .font(.headline)
                 .foregroundStyle(.secondary)
@@ -125,10 +126,11 @@ struct HomeView: View {
 
     // MARK: - Today Summary
 
+    @ViewBuilder
     private var todaySummaryCard: some View {
         let today = sessionStore.todaySessions
 
-        return VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 14) {
             Text("Today")
                 .font(.headline)
 
@@ -171,7 +173,7 @@ struct HomeView: View {
 
     private func lastSessionAge(for sessions: [CathSession]) -> String {
         guard let last = sessions.first else { return "—" }
-        return last.date.formatted(.relative(presentation: .named, unitsStyle: .abbreviated))
+        return last.date.formatted(.relative(presentation: .named))
     }
 }
 

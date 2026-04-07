@@ -5,12 +5,13 @@ struct HistoryView: View {
     @State private var selectedSession: CathSession?
 
     private var groupedSessions: [(key: String, value: [CathSession])] {
+        let calendar = Calendar.current
         let grouped = Dictionary(grouping: sessionStore.sessions) { session in
-            session.date.formatted(.dateTime.year().month(.wide).day())
+            calendar.startOfDay(for: session.date)
         }
         return grouped
             .sorted { $0.key > $1.key }
-            .map { (key: $0.key, value: $0.value) }
+            .map { (key: $0.key.formatted(.dateTime.year().month(.wide).day()), value: $0.value) }
     }
 
     var body: some View {
